@@ -27,7 +27,7 @@ const WHATSAPP_GREETING = "Olá, NexDev! Quero conversar sobre um projeto.";
   // Contador de visitantes: a contagem é mantida por um serviço externo e anônimo.
   const visitorCounter = document.querySelector("[data-visitor-counter]");
   if (visitorCounter) {
-    fetch("https://counterapi.com/api/nexdev-software/view/site?unique=true")
+    fetch("https://counterapi.com/api/nexdev-software/view/site")
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
         if (!data || typeof data.value !== "number") return;

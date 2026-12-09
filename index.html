@@ -37,7 +37,7 @@
       <nav class="nav" id="menu" aria-label="Navegação principal">
         <ul>
           <li><a href="#solucoes">Soluções</a></li>
-          <li><a href="#crescimento">Crescimento</a></li>
+          <li><a href="#crescimento" data-service-tab-target="growth">Crescimento</a></li>
           <li><a href="#processo">Como funciona</a></li>
           <li><a href="#portfolio">Portfólio</a></li>
         </ul>
@@ -61,9 +61,9 @@
             <a class="btn btn-ghost hero-portfolio-cta" href="#portfolio">Ver projetos</a>
           </div>
           <div class="hero-stats" aria-label="Números da NexDev Software">
-            <a class="hero-stat" href="#portfolio">
-              <strong>2</strong>
-              <span>Projetos publicados</span>
+            <a class="hero-stat" href="#processo">
+              <strong class="hero-stat-text">Em etapas</strong>
+              <span>Entrega clara</span>
             </a>
             <div class="hero-stat">
               <strong>100%</strong>
@@ -131,15 +131,21 @@
       </div>
     </section>
 
-    <!-- PRODUTO DIGITAL -->
-    <section class="section service-section" id="solucoes" aria-labelledby="solucoes-titulo">
+    <!-- SOLUÇÕES -->
+    <section class="section service-section solutions-section" id="solucoes" aria-labelledby="solucoes-titulo">
       <div class="container">
         <header class="section-head section-head-left service-section-head">
-          <p class="eyebrow eyebrow-featured">Produto digital</p>
-          <h2 id="solucoes-titulo">Da ideia ao produto que sua empresa pode usar.</h2>
-          <p>Criamos soluções digitais com estratégia, design e tecnologia para tirar uma oportunidade do papel.</p>
+          <p class="eyebrow eyebrow-featured">Soluções NexDev</p>
+          <h2 id="solucoes-titulo">Escolha o próximo avanço do seu negócio.</h2>
+          <p>Do primeiro site ao sistema que organiza sua operação: você escolhe o caminho e a gente mostra o que faz sentido construir.</p>
         </header>
 
+        <div class="service-tabs" role="tablist" aria-label="Tipos de solução">
+          <button class="service-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="service-panel-sites" id="service-tab-sites" data-service-tab="sites">Quero um site ou app</button>
+          <button class="service-tab" type="button" role="tab" aria-selected="false" aria-controls="service-panel-growth" id="service-tab-growth" data-service-tab="growth">Quero sistemas e IA</button>
+        </div>
+
+        <div class="service-panel is-active" id="service-panel-sites" role="tabpanel" aria-labelledby="service-tab-sites" data-service-panel="sites">
         <div class="cards service-grid service-grid-3">
           <article class="card service-card">
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h3M8 16h5"/></svg></div>
@@ -163,18 +169,10 @@
             <a class="card-link" href="demos/landing-page.html" target="_blank" rel="noopener noreferrer">Validar ideia <span aria-hidden="true">→</span></a>
           </article>
         </div>
-      </div>
-    </section>
+        </div>
 
-    <!-- CRESCIMENTO COM TECH -->
-    <section class="section section-alt service-section growth-section" id="crescimento" aria-labelledby="crescimento-titulo">
-      <div class="container">
-        <header class="section-head section-head-left service-section-head">
-          <p class="eyebrow eyebrow-featured">Crescimento com tech</p>
-          <h2 id="crescimento-titulo">Tecnologia para operar melhor e crescer com mais clareza.</h2>
-          <p>Conectamos processos, dados e ferramentas para sua empresa ganhar eficiência sem complicar a rotina.</p>
-        </header>
-
+        <div class="service-panel" id="service-panel-growth" role="tabpanel" aria-labelledby="service-tab-growth" data-service-panel="growth" hidden>
+        <span id="crescimento" class="section-anchor" aria-hidden="true"></span>
         <div class="cards service-grid service-grid-4">
           <article class="card service-card">
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.6l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.7-1.6L13.5 2h-4l-.3 2.9A7 7 0 0 0 6.5 6L4.2 5.5l-2 3.4 2.2 1.5a7 7 0 0 0 0 3.2L2.2 15l2 3.4 2.3-1a7 7 0 0 0 2.7 1.6l.3 3h4l.3-3a7 7 0 0 0 2.7-1.6l2.3 1 2-3.4-2.2-1.5A7 7 0 0 0 19 12Z"/></svg></div>
@@ -204,6 +202,7 @@
             <ul class="service-list"><li>Plataformas sob medida</li><li>Dashboards inteligentes</li><li>Centralização da operação</li></ul>
             <a class="card-link" href="demos/dashboard.html" target="_blank" rel="noopener noreferrer">Criar sistema <span aria-hidden="true">→</span></a>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -239,6 +238,7 @@
             <p>Publicamos, orientamos o uso e combinamos melhorias futuras quando fizer sentido.</p>
           </li>
         </ol>
+        <p class="process-note"><span class="dot" aria-hidden="true"></span>Você acompanha o avanço, valida as decisões e sabe o que vem depois.</p>
       </div>
     </section>
 
@@ -292,8 +292,9 @@
         <!-- Troque as imagens e os hrefs pelos projetos reais dos clientes. -->
         <div class="portfolio-grid">
           <article class="card portfolio-card">
-            <div class="portfolio-cover">
-              <img src="https://loja.goheadmkt360.chatgpt.site/og.png" alt="Prévia real da loja GOHEAD" loading="lazy">
+            <div class="portfolio-cover portfolio-device-cover">
+              <div class="device-laptop" aria-hidden="true"><div class="device-screen"><img src="https://loja.goheadmkt360.chatgpt.site/og.png" alt="" loading="lazy"></div></div>
+              <div class="device-phone" aria-hidden="true"><img src="https://loja.goheadmkt360.chatgpt.site/og.png" alt="" loading="lazy"></div>
               <span class="portfolio-cover-badge">Prévia do projeto</span>
             </div>
             <div class="portfolio-content">
@@ -310,8 +311,9 @@
           </article>
 
           <article class="card portfolio-card">
-            <div class="portfolio-cover">
-              <img src="https://vdmodaatemporal.codic.com.br/logo-new.jpeg" alt="Prévia real do site Vanessa Duarte — Elegância Atemporal" loading="lazy">
+            <div class="portfolio-cover portfolio-device-cover portfolio-device-cover-violet">
+              <div class="device-laptop" aria-hidden="true"><div class="device-screen"><img src="https://vdmodaatemporal.codic.com.br/logo-new.jpeg" alt="" loading="lazy"></div></div>
+              <div class="device-phone" aria-hidden="true"><img src="https://vdmodaatemporal.codic.com.br/logo-new.jpeg" alt="" loading="lazy"></div>
               <span class="portfolio-cover-badge">Prévia do projeto</span>
             </div>
             <div class="portfolio-content">
@@ -327,6 +329,48 @@
             </div>
           </article>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTADOR DE PROJETO -->
+    <section class="section project-builder-section" id="montador" aria-labelledby="montador-titulo">
+      <div class="container project-builder">
+        <div class="project-builder-copy">
+          <p class="eyebrow eyebrow-featured">Antes de chamar</p>
+          <h2 id="montador-titulo">Monte um ponto de partida para o seu projeto.</h2>
+          <p>Escolha o que você precisa. A estimativa é inicial e serve para deixar nossa primeira conversa mais objetiva.</p>
+          <div class="project-estimate" aria-live="polite">
+            <span class="project-estimate-label">Estimativa inicial</span>
+            <strong id="project-estimate-value">A partir de uma conversa</strong>
+            <small id="project-estimate-note">Selecione uma ou mais opções ao lado.</small>
+          </div>
+        </div>
+        <form class="project-builder-form" id="project-builder-form">
+          <fieldset>
+            <legend>O que você quer criar ou melhorar?</legend>
+            <label class="project-option"><input type="checkbox" name="project" value="Landing page" data-time="1 a 2 semanas"><span><strong>Landing page ou site</strong><small>Apresentar sua marca e gerar contatos</small></span></label>
+            <label class="project-option"><input type="checkbox" name="project" value="Integração com WhatsApp" data-time="1 a 2 semanas"><span><strong>Integração com WhatsApp</strong><small>Facilitar atendimento e conversas</small></span></label>
+            <label class="project-option"><input type="checkbox" name="project" value="Painel interno" data-time="2 a 4 semanas"><span><strong>Painel ou sistema interno</strong><small>Organizar dados, pedidos e operação</small></span></label>
+            <label class="project-option"><input type="checkbox" name="project" value="Correção de site" data-time="A combinar"><span><strong>Correção de site existente</strong><small>Resolver bugs, layout, velocidade ou SEO</small></span></label>
+          </fieldset>
+          <button class="btn btn-primary project-builder-submit" type="submit">Enviar meu escopo no WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="project-builder-disclaimer">Sem preço automático e sem compromisso: cada proposta é feita conforme o escopo real.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- QUEM FAZ -->
+    <section class="section about-section" id="quem-faz" aria-labelledby="quem-faz-titulo">
+      <div class="container about-panel">
+        <div class="about-mark" aria-hidden="true">N</div>
+        <div>
+          <p class="eyebrow">Quem faz</p>
+          <h2 id="quem-faz-titulo">Tecnologia explicada de um jeito simples.</h2>
+          <p>A NexDev acompanha cada projeto de perto: entende o objetivo, organiza o caminho e transforma a ideia em uma experiência digital que você consegue usar e apresentar com confiança.</p>
+        </div>
+        <div class="about-points" aria-label="Compromissos da NexDev">
+          <span>Conversa direta</span><span>Entrega em etapas</span><span>Feito sob medida</span>
         </div>
       </div>
     </section>
@@ -406,7 +450,7 @@
         <h2 class="footer-title">Navegue</h2>
         <ul>
           <li><a href="#solucoes">Soluções</a></li>
-          <li><a href="#crescimento">Crescimento</a></li>
+          <li><a href="#crescimento" data-service-tab-target="growth">Crescimento</a></li>
           <li><a href="#processo">Como funciona</a></li>
           <li><a href="#entregas">O que fazemos</a></li>
           <li><a href="#portfolio">Portfólio</a></li>
@@ -430,6 +474,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261128"></script>
+  <script src="script.js?v=20261209conversion"></script>
 </body>
 </html>

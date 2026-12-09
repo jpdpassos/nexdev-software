@@ -1,4 +1,4 @@
-/* NexDev Software - interações mínimas: menu, ano e WhatsApp */
+/* NexDev Software - interações: menu, ano, WhatsApp, filtros e demonstrações */
 
 /* ============================================================
    CONFIGURAÇÃO: substitua pelo número real da NexDev.
@@ -23,20 +23,6 @@ const WHATSAPP_GREETING = "Olá, NexDev! Quero conversar sobre um projeto.";
   document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
     link.href = buildWhatsAppUrl(WHATSAPP_GREETING);
   });
-
-  // Contador de visitantes: a contagem é mantida por um serviço externo e anônimo.
-  const visitorCounter = document.querySelector("[data-visitor-counter]");
-  if (visitorCounter) {
-    fetch("https://counterapi.com/api/nexdev-software/view/site")
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (!data || typeof data.value !== "number") return;
-        visitorCounter.textContent = data.value.toLocaleString("pt-BR");
-      })
-      .catch(() => {
-        visitorCounter.textContent = "—";
-      });
-  }
 
   // Menu mobile
   const toggle = document.querySelector(".menu-toggle");

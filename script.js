@@ -1,4 +1,4 @@
-/* NexDev Software - interações: menu, ano, WhatsApp, filtros e demonstrações */
+/* NexDev Software - interações: menu, ano, WhatsApp e demonstrações */
 
 /* ============================================================
    CONFIGURAÇÃO: substitua pelo número real da NexDev.
@@ -21,7 +21,7 @@ const WHATSAPP_GREETING = "Olá, NexDev! Quero conversar sobre um projeto.";
 
   // Links do WhatsApp: header, hero, CTA final e botão flutuante
   document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
-    link.href = buildWhatsAppUrl(WHATSAPP_GREETING);
+    link.href = buildWhatsAppUrl(link.dataset.whatsappMessage || WHATSAPP_GREETING);
   });
 
   // Menu mobile
@@ -47,54 +47,6 @@ const WHATSAPP_GREETING = "Olá, NexDev! Quero conversar sobre um projeto.";
     });
     window.matchMedia("(min-width: 881px)").addEventListener("change", (e) => {
       if (e.matches) setOpen(false);
-    });
-  }
-
-  // Filtro interativo dos tipos de sites
-  const filterTabs = document.querySelectorAll("[data-site-filter]");
-  const siteTypeCards = document.querySelectorAll("[data-site-type]");
-  const siteTypesResult = document.querySelector("[data-site-types-result]");
-  const siteTypesSection = document.querySelector(".site-types-section");
-  const siteTypesToggle = document.querySelector("[data-site-types-toggle]");
-  const siteTypesToggleLabel = document.querySelector("[data-site-types-toggle-label]");
-  const setSiteTypesExpanded = (expanded) => {
-    if (!siteTypesSection || !siteTypesToggle) return;
-    siteTypesSection.classList.toggle("is-expanded", expanded);
-    siteTypesToggle.setAttribute("aria-expanded", String(expanded));
-    if (siteTypesToggleLabel) {
-      siteTypesToggleLabel.textContent = expanded ? "Ver menos tipos" : "Ver mais tipos";
-    }
-  };
-
-  if (siteTypesToggle) {
-    siteTypesToggle.addEventListener("click", () => {
-      setSiteTypesExpanded(siteTypesToggle.getAttribute("aria-expanded") !== "true");
-    });
-  }
-
-  if (filterTabs.length && siteTypeCards.length) {
-    const applySiteFilter = (filter) => {
-      let visibleCards = 0;
-      if (filter !== "todos") setSiteTypesExpanded(true);
-      siteTypeCards.forEach((card) => {
-        const shouldShow = filter === "todos" || card.dataset.siteType === filter;
-        card.hidden = !shouldShow;
-        if (shouldShow) visibleCards += 1;
-      });
-
-      filterTabs.forEach((tab) => {
-        const isActive = tab.dataset.siteFilter === filter;
-        tab.classList.toggle("is-active", isActive);
-        tab.setAttribute("aria-pressed", String(isActive));
-      });
-
-      if (siteTypesResult) {
-        siteTypesResult.textContent = `${visibleCards} ${visibleCards === 1 ? "tipo de solução" : "tipos de solução"}`;
-      }
-    };
-
-    filterTabs.forEach((tab) => {
-      tab.addEventListener("click", () => applySiteFilter(tab.dataset.siteFilter));
     });
   }
 

@@ -75,11 +75,12 @@ const WHATSAPP_GREETING = "Olá, NexDev! Quero conversar sobre um projeto.";
   serviceTabs.forEach((tab) => tab.addEventListener("click", () => setServiceTab(tab.dataset.serviceTab)));
   document.querySelectorAll("[data-service-tab-target]").forEach((link) => {
     link.addEventListener("click", (event) => {
+      if (!serviceTabs.length) return;
       event.preventDefault();
       setServiceTab(link.dataset.serviceTabTarget, true);
     });
   });
-  if (window.location.hash === "#crescimento") setServiceTab("growth");
+  if (serviceTabs.length && window.location.hash === "#crescimento") setServiceTab("growth");
 
   // Montador de projeto: prepara uma conversa mais objetiva no WhatsApp.
   const builder = document.getElementById("project-builder-form");

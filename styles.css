@@ -303,24 +303,20 @@ h3 { margin-bottom: 12px; font-size: 1.18rem; }
 .service-tab.is-active { color: #061022; background: linear-gradient(110deg, var(--cyan), #80a8ff 62%, var(--violet)); box-shadow: 0 8px 25px rgba(70, 153, 255, .22); }
 .service-panel { animation: service-panel-enter .35s ease both; }
 .service-panel[hidden] { display: none; }
+.service-panel + .service-panel { margin-top: 72px; }
+.service-sub-label { margin-bottom: 18px; border-color: rgba(72, 224, 168, .28); color: var(--green); background: rgba(72, 224, 168, .05); }
 @keyframes service-panel-enter { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .section-anchor { display: block; position: relative; top: -120px; visibility: hidden; }
 .service-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .service-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.service-card { display: flex; min-height: 420px; flex-direction: column; padding: 30px 27px 26px; background: linear-gradient(145deg, rgba(12, 20, 44, .92), rgba(6, 11, 28, .96)); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease, background .3s ease; }
+.service-card { display: flex; min-height: 420px; flex-direction: column; padding: 30px 27px 26px; background: linear-gradient(145deg, rgba(12, 20, 44, .92), rgba(6, 11, 28, .96)); }
 .service-card .icon { margin-bottom: 28px; }
-.service-card h3 { font-size: clamp(1.22rem, 1.55vw, 1.58rem); transition: color .3s ease; }
+.service-card h3 { font-size: clamp(1.22rem, 1.55vw, 1.58rem); }
 .service-card p { min-height: 52px; margin-bottom: 0; font-size: .96rem; }
 .service-list { display: grid; gap: 10px; margin: 22px 0 28px; padding: 0; list-style: none; }
 .service-list li { position: relative; padding-left: 18px; color: #c5cee4; font-size: .84rem; line-height: 1.45; }
-.service-list li::before { content: ""; position: absolute; top: .62em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px rgba(39, 216, 255, .42); transition: background .3s ease, box-shadow .3s ease; }
-.service-card .card-link { margin-top: auto; color: #8beaff; font-size: .84rem; letter-spacing: .01em; text-transform: uppercase; transition: color .3s ease; }
-.service-card::after { right: 0; left: 0; height: 2px; background: linear-gradient(90deg, rgba(72, 224, 168, .12), var(--green), rgba(72, 224, 168, .28)); transform-origin: left center; }
-.service-card:hover, .service-card:focus-within { transform: translateY(-5px); border-color: rgba(72, 224, 168, .62); background: linear-gradient(145deg, rgba(15, 31, 49, .96), rgba(7, 17, 31, .98)); box-shadow: 0 24px 58px rgba(20, 200, 143, .13), inset 0 1px 0 rgba(72, 224, 168, .1); }
-.service-card:hover::after, .service-card:focus-within::after { background: linear-gradient(90deg, rgba(72, 224, 168, .92), rgba(39, 216, 255, .78), transparent); }
-.service-card:hover h3, .service-card:focus-within h3, .service-card:hover .card-link, .service-card:focus-within .card-link { color: var(--green); }
-.service-card:hover .icon, .service-card:focus-within .icon { border-color: rgba(72, 224, 168, .55); color: var(--green); background: rgba(72, 224, 168, .1); box-shadow: 0 0 25px rgba(72, 224, 168, .2); }
-.service-card:hover .service-list li::before, .service-card:focus-within .service-list li::before { background: var(--green); box-shadow: 0 0 12px rgba(72, 224, 168, .5); }
+.service-list li::before { content: ""; position: absolute; top: .62em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px rgba(39, 216, 255, .42); }
+.service-card .card-link { margin-top: auto; color: #8beaff; font-size: .84rem; letter-spacing: .01em; text-transform: uppercase; }
 .service-card-featured { border-color: rgba(39, 216, 255, .54); box-shadow: 0 20px 65px rgba(39, 216, 255, .1); }
 .service-card-featured h3 { color: #7fe8ff; }
 .service-card-featured .icon { border-color: rgba(39, 216, 255, .52); background: rgba(39, 216, 255, .13); box-shadow: 0 0 25px rgba(39, 216, 255, .12); }
@@ -530,6 +526,7 @@ h3 { margin-bottom: 12px; font-size: 1.18rem; }
 @media (max-width: 760px) {
   .service-grid-3, .service-grid-4 { grid-template-columns: 1fr; }
   .service-section-head { margin-bottom: 30px; }
+  .service-panel + .service-panel { margin-top: 56px; }
   .service-card { min-height: auto; }
   .service-card p { min-height: 0; }
   .service-tabs { width: 100%; margin-top: -8px; }
